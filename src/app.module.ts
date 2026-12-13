@@ -5,6 +5,7 @@ import { InfraModule } from './infra/infra.module';
 import { RateLimitGuard } from './infra/redis/rate-limit.guard';
 import { CitiesModule } from './modules/cities/cities.module';
 import { HealthModule } from './modules/health/health.module';
+import { PokemonModule } from './modules/pokemon/pokemon.module';
 import { ProductsModule } from './modules/products/products.module';
 import { PromotionsModule } from './modules/promotions/promotions.module';
 
@@ -15,6 +16,7 @@ import { PromotionsModule } from './modules/promotions/promotions.module';
     CitiesModule,
     ProductsModule,
     PromotionsModule,
+    PokemonModule,
   ],
   providers: [
     { provide: APP_GUARD, useExisting: RateLimitGuard },
