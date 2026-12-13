@@ -1,0 +1,103 @@
+### Variáveis
+@base = http://localhost:3000
+
+### Health (Redis fora = degraded)
+GET {{base}}/health
+
+############ BFF ############
+
+### Cidade: web (geocoding -> clima || qualidade do ar)
+GET {{base}}/api/web/cities/Sao Paulo/dashboard
+
+### Cidade: mobile (mesma orquestração, payload mínimo)
+GET {{base}}/api/mobile/cities/Tokyo/dashboard
+
+### Cidade inexistente (cache negativo: 2a chamada é HIT)
+GET {{base}}/api/web/cities/Xyzqwk/dashboard
+
+### Ignorando o cache (direto nos microsserviços)
+GET {{base}}/api/web/cities/Sao Paulo/dashboard
+x-cache-bypass: 1
+
+### Produto: web (produto -> relacionados || promoção do Mongo)
+GET {{base}}/api/web/products/1
+
+### Produto: mobile
+GET {{base}}/api/mobile/products/5
+
+### Pokémon (pokemon || species -> evolution chain)
+GET {{base}}/api/web/pokemon/eevee
+
+############ Feature flag de cache ############
+
+### Ver flag + política efetiva por recurso
+GET {{base}}/admin/feature-flags/cache
+
+### Desligar o cache (tudo direto no microsserviço)
+PATCH {{base}}/admin/feature-flags/cache
+Content-Type: application/json
+
+{ "enabled": false }
+
+### Religar e definir TTL global de 5 minutos
+PATCH {{base}}/admin/feature-flags/cache
+Content-Type: application/json
+
+{ "enabled": true, "ttlSeconds": 300 }
+
+### Sobrescrever por recurso
+PATCH {{base}}/admin/feature-flags/cache
+Content-Type: application/json
+
+{ "resources": { "weather": { "enabled": false }, "pokemon": { "ttlSeconds": 86400 } } }
+
+### Remover sobrescrita do recurso
+DELETE {{base}}/admin/feature-flags/cache/resources/weather
+
+############ Promoções (change stream invalida o Redis) ############
+
+### Criar/alterar promoção
+PUT {{base}}/admin/promotions/5
+Content-Type: application/json
+
+{ "discountPercent": 25, "label": "Black Friday", "durationMinutes": 30 }
+
+### Remover promoção
+DELETE {{base}}/admin/promotions/5
+
+############ Análise de cache ############
+
+### Por rota: hit ratio, p50/p95/p99, speedup
+GET {{base}}/analytics/cache?minutes=60
+
+### Linha do tempo
+GET {{base}}/analytics/cache/timeline?minutes=30&unit=minute
+
+### Estatísticas do Redis
+GET {{base}}/analytics/cache/redis
+
+### Invalidar todo o cache do BFF
+DELETE {{base}}/admin/cache
+
+### Invalidar só clima
+DELETE {{base}}/admin/cache?pattern=bff:v1:weather:*
+
+############ Vendas (aggregation) ############
+
+### $facet + $bucket
+GET {{base}}/analytics/sales/overview
+
+### $unwind + $group + $lookup
+GET {{base}}/analytics/sales/top-products?limit=5
+
+### $dateTrunc + $setWindowFields
+GET {{base}}/analytics/sales/monthly
+
+### $setWindowFields com partitionBy + $rank
+GET {{base}}/analytics/sales/top-customers-by-state?limit=3
+
+### Plano de execução (explain)
+GET {{base}}/analytics/sales/top-products?explain=true
+
+### Filtro por período
+GET {{base}}/analytics/sales/overview?from=2026-11-01&to=2026-12-01
