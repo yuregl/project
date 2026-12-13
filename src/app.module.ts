@@ -8,6 +8,7 @@ import { HealthModule } from './modules/health/health.module';
 import { PokemonModule } from './modules/pokemon/pokemon.module';
 import { ProductsModule } from './modules/products/products.module';
 import { PromotionsModule } from './modules/promotions/promotions.module';
+import { SalesModule } from './modules/sales/sales.module';
 
 @Module({
   imports: [
@@ -17,6 +18,7 @@ import { PromotionsModule } from './modules/promotions/promotions.module';
     ProductsModule,
     PromotionsModule,
     PokemonModule,
+    SalesModule,
   ],
   providers: [
     { provide: APP_GUARD, useExisting: RateLimitGuard },
