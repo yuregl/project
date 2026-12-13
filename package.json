@@ -1,0 +1,43 @@
+{
+  "name": "bff-redis-mongo-lab",
+  "version": "1.0.0",
+  "description": "Laboratório de BFF (Node 24) + Redis (cache) + MongoDB avançado (aggregation, time series, change streams) usando APIs públicas gratuitas",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "build": "nest build",
+    "start": "nest start",
+    "start:dev": "nest start --watch",
+    "start:prod": "node dist/main",
+    "typecheck": "tsc --noEmit",
+    "infra:up": "docker compose up -d redis mongo",
+    "infra:down": "docker compose down",
+    "seed": "nest build && node dist/scripts/seed",
+    "mongo:explain": "nest build && node dist/scripts/explain-index",
+    "bench": "node scripts/benchmark.mts"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=24.22.1"
+  },
+  "dependencies": {
+    "@nestjs/common": "^12.6.3",
+    "@nestjs/config": "^12.1.1",
+    "@nestjs/core": "^12.6.3",
+    "@nestjs/platform-express": "^12.6.3",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.15.1",
+    "mongodb": "^7.10.0",
+    "redis": "^6.4.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "@nestjs/cli": "^12.0.15",
+    "@nestjs/schematics": "^12.0.17",
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.19.5",
+    "typescript": "^6.0.3"
+  }
+}
