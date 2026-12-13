@@ -5,6 +5,7 @@ import { InfraModule } from './infra/infra.module';
 import { RateLimitGuard } from './infra/redis/rate-limit.guard';
 import { CacheAnalyticsModule } from './modules/cache-analytics/cache-analytics.module';
 import { CitiesModule } from './modules/cities/cities.module';
+import { FeatureFlagsModule } from './modules/feature-flags/feature-flags.module';
 import { HealthModule } from './modules/health/health.module';
 import { PokemonModule } from './modules/pokemon/pokemon.module';
 import { ProductsModule } from './modules/products/products.module';
@@ -14,6 +15,7 @@ import { SalesModule } from './modules/sales/sales.module';
 @Module({
   imports: [
     InfraModule,
+    FeatureFlagsModule,
     HealthModule,
     CitiesModule,
     ProductsModule,
